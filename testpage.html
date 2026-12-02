@@ -1004,8 +1004,8 @@ font-family: sans-serif;
             <div class="portfolio-avatarnew211 lenti-slot" data-lenti role="img" aria-label="Lenticular card of a ginger and white cat that changes from calm to mid-yawn as you tilt or drag it.">
               <div class="lenti-card">
                 <div class="lenti-face">
-                  <img class="lenti-img lenti-a" src="public/cat-calm.jpg" alt="" draggable="false" loading="eager">
-                  <img class="lenti-img lenti-b" src="public/cat-yawn.jpg" alt="" draggable="false" loading="eager">
+                  <img class="lenti-img lenti-a" src="public/avatar.jpg" alt="" draggable="false" loading="eager">
+                  <img class="lenti-img lenti-b" src="public/cat.png" alt="" draggable="false" loading="eager">
                   <div class="lenti-ridges"></div>
                   <div class="lenti-shine"></div>
                   <div class="lenti-rim"></div>
@@ -1310,9 +1310,14 @@ $(document).ready(function () {
     var key = navBottom + '|' + reach;
     if (key !== lastKey) { build(navBottom, reach); lastKey = key; }
 
-    // blur is on from the start, on desktop and phones
-    el.classList.add('is-on');
+    // Off while the hero is under it (its saturation would tint the hero gradient), on once the hero has scrolled past.
+    el.classList.toggle('is-on', !hero || hero.getBoundingClientRect().bottom <= navBottom + reach);
   }
+  var hero = document.querySelector('.portfolio-hero');
+  var blurQueued = false;
+  window.addEventListener('scroll', function () {
+    if (!blurQueued) { blurQueued = true; requestAnimationFrame(function () { blurQueued = false; update(); }); }
+  }, { passive: true });
 
   if (desk && 'MutationObserver' in window) {
     new MutationObserver(update).observe(desk, { attributes: true, attributeFilter: ['class'] });
