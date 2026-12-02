@@ -616,7 +616,7 @@ width: 100%;
   min-height: 100vh;
   align-items: center;
   flex-direction: column;
-  background-color: #161618;
+  background-color: #21170E;
 }
 .portfolio-container1 {
   width: 100%;
@@ -835,9 +835,8 @@ gap: 3px;
   flex-direction: column;
   justify-content: center;
    height: 100%;
-/* matte keycap black, lit from the same top-left as the keycaps */
-background-color: #1d1d20;
-background-image: radial-gradient(ellipse 90% 80% at 35% 28%, #2f2f34 0%, #232327 45%, #161618 100%);
+background-color: #21170E;
+background-image: radial-gradient(at 30% 45%, hsla(168, 100%, 42%, 0.5) 0px, transparent 38%), radial-gradient(at 58% 50%, hsla(183, 96%, 24%, 0.5) 0px, transparent 70%), radial-gradient(at 48% 45%, hsla(253, 100%, 55%, 0.9) 0px, transparent 55%),radial-gradient(at 25% 55%, hsla(222,100%,35%,0.7) 0px, transparent 45%);
   }
 
 
@@ -2060,216 +2059,6 @@ padding-top: 3rem;
 @keyframes work-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .work-img { animation: none; } .work-img.is-loaded { animation: none; } }
 
-/* =========================================================================
-   Hero formula in keycaps: ∀ dsgn ∃ / true ⟺ value ∩ / (fnctn ⇒ frm)
-   Every letter and symbol is a CSS keycap (a stack of rounded slices).
-   1em = one key. Desktop + tablet: three lines. Phones: five lines.
-   The script at the bottom of testpage.html adds the lean / press / touch.
-   ========================================================================= */
-.formula {
-  --kc-display: 'Chakra Petch', 'Bai Jamjuree', sans-serif;
-  font-family: var(--kc-display);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: #fff;
-  align-self: flex-start;
-}
-.kc-sr {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
-/* 1em = one key. Desktop: three lines; the widest, "true ⟺ value ∩", is about 13 keys wide. */
-.formula {
-  margin: 0;
-  display: flex; flex-wrap: wrap; align-items: center;
-  column-gap: 0.34em; row-gap: 0.26em;
-  font-size: clamp(32px, 6.4vw, 120px);
-  line-height: 1;
-}
-.kc-word { display: inline-flex; gap: 0.06em; }
-.kc-br { flex-basis: 100%; height: 0; }
-.kc-br-phone { display: none; }
-/* phones: five short lines, like quotemob.svg; "∀ dsgn ∃" is the widest at about 6.8 keys */
-@media (max-width: 600px) {
-  .kc-br-phone { display: block; }
-  .formula { font-size: 12.6vw; column-gap: 0.28em; row-gap: 0.22em; }
-}
-
-/* =====================================================================
-   The keycap. 1em = the key's size, so it scales with the text it sits in.
-   Moving parts (body, shadow, shine, dim) only ever change transform/opacity.
-   ===================================================================== */
-.key {
-  --tilt-face: 0;
-  position: relative;
-  display: inline-block;
-  flex: none;
-  width: calc(var(--u, 1) * 1em); height: 1em;
-  font-size: 1em;
-  perspective: 3.2em;
-  cursor: pointer;
-  touch-action: pan-y;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-  border-radius: 0.13em;
-}
-/* contact shadow on the surface below (its own layer, so it never repaints the key) */
-.key-shadow {
-  position: absolute;
-  left: 4%; right: 10%; top: 18%; bottom: -10%;
-  border-radius: 0.18em;
-  background: rgba(10, 10, 11, 0.9);
-  filter: blur(0.09em);
-  will-change: transform, opacity;
-}
-/* The cap is real 3D, drawn by the browser in perspective, so leaning reveals the sides like a real cap. */
-.key-body {
-  --H: 0.38em;            /* height of the cap */
-  --d: 0.17em;            /* how much the top is inset from the base: strong taper, vintage profile */
-  position: absolute; inset: 0;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-/* The cap is a stack of thin rounded slices, each a bit smaller than the one below:
-   rounded corners all the way up and a smooth sloped side. Each slice is shaded by
-   direction (conic gradient), so the sides catch light like the Spline render. */
-.cap-slice {
-  position: absolute;
-  display: block;
-  inset: calc(var(--k) * var(--d));          /* --k grows fast near the base: a flared skirt */
-  border-radius: calc(0.19em - var(--t) * 0.08em);
-  transform: translateZ(calc(var(--t) * var(--H)));
-  filter: blur(0.014em);                     /* soft slice edges, so the sides read as one surface, not rings */
-}
-/* The base (the biggest, outer rectangle) stays crisp, with a thin rim lit from the
-   same top-left light as the top face. */
-.key-body > .cap-slice:first-child {
-  filter: none;
-  box-shadow:
-    inset 0.018em 0.016em 0 var(--lamp-rim, rgba(214, 220, 236, 0.056)),
-    inset 0.007em 0.006em 0 rgba(236, 240, 250, 0.048);       /* faint: 80% softer than before */
-}
-/* the top face: near-black, matte, fine grain, glossy rounded edge */
-.key-top {
-  position: absolute; left: calc(var(--d) + 0.014em); top: calc(var(--d) + 0.014em);
-  right: calc(var(--d) + 0.014em); bottom: calc(var(--d) + 0.014em);
-  border-radius: 0.1em;
-  overflow: hidden;
-  transform: translateZ(calc(var(--H) + 0.002em));
-  /* --lamp: the hero lamp's colour where this key sits (set by the pixel background script) */
-  background:
-    radial-gradient(circle at 35% 28%, var(--lamp, rgba(0, 0, 0, 0)) 0, rgba(0, 0, 0, 0) 85%),
-    radial-gradient(circle at 35% 28%, #3B3B40 0, #2a2a2e 48%, #141416 100%);
-  box-shadow:
-    inset 0 0.009em 0 rgba(255, 255, 255, 0.2),
-    inset 0 -0.02em 0.03em rgba(0, 0, 0, 0.45);
-}
-.key-top::before {
-  content: ""; position: absolute; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 0.5em 0.5em;
-  opacity: 0.035;
-  mix-blend-mode: screen;
-}
-.key-rim {
-  display: none;
-  position: absolute;
-  left: 6%; right: 6%; top: 0;
-  height: 0.024em;
-  border-radius: 0 0 50% 50%;
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.65) 60%, rgba(255,255,255,0.35) 88%, rgba(255,255,255,0) 100%);
-  pointer-events: none;
-}
-.key-glyph {
-  position: absolute;
-  left: 50%; top: 52%;
-  height: 48%; width: auto; max-width: 78%;
-  transform: translate(-50%, -50%);
-  color: #a4a5ad;
-  shape-rendering: crispEdges;
-  transition: color 0.09s ease-out, filter 0.09s ease-out;
-}
-/* letter legends: the formula's own type, set small on the cap */
-.key-legend {
-  position: absolute; inset: 0;
-  display: grid; place-items: center;
-  padding-bottom: 0.04em;
-  font: 600 0.46em/1 var(--kc-display);
-  color: #a4a5ad;
-  transition: color 0.09s ease-out, text-shadow 0.09s ease-out;
-}
-.key.is-pressed .key-glyph { color: #eceef6; filter: drop-shadow(0 0 0.03em rgba(190, 205, 255, 0.9)); }
-.key.is-pressed .key-legend { color: #eceef6; text-shadow: 0 0 0.12em rgba(190, 205, 255, 0.9); }
-.key-shine {
-  display: none;
-  position: absolute; inset: -60%;
-  background: linear-gradient(118deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0.012) 56%, rgba(255,255,255,0) 62%);
-  will-change: transform;
-  pointer-events: none;
-}
-.key-dim {
-  position: absolute; inset: 0;
-  background: #000;
-  opacity: 0;
-  will-change: opacity;
-  pointer-events: none;
-}
-
-/* While the keycaps fall away on scroll they can't be pressed. */
-.formula.is-falling .key { pointer-events: none; }
-/* Keys drifting sideways must never make the page scroll horizontally. */
-.portfolio-hero { overflow-x: clip; }
-/* The white projects panel sits above the hero, so falling keys slip under its edge. */
-.portfolio-deskwrapper { position: relative; z-index: 1; }
-
-/* ----- Intro: the keys drop in from above when the page opens (script: keycap-intro) -----
-   Keys stay hidden until the intro starts; if the script never runs they appear after 3 s anyway. */
-.formula.kc-pre .key { opacity: 0; animation: kc-failsafe 0s linear 3s forwards; }
-@keyframes kc-failsafe { to { opacity: 1; } }
-.formula.kc-booting .key { pointer-events: none; transition: opacity .28s ease-out; }
-.formula.kc-booting .key.kc-hidden { opacity: 0; }
-.formula.kc-booting .key .key-glyph, .formula.kc-booting .key .key-legend {
-  transition: color .95s cubic-bezier(.4,0,.2,1), text-shadow .95s cubic-bezier(.4,0,.2,1), filter .95s cubic-bezier(.4,0,.2,1);
-}
-/* on landing the legend lights up for a moment, like a pressed key */
-.formula.kc-booting .key.kc-glow .key-glyph { color: #eceef6; filter: drop-shadow(0 0 0.03em rgba(190, 205, 255, 0.8)); transition-duration: .18s; }
-.formula.kc-booting .key.kc-glow .key-legend { color: #eceef6; text-shadow: 0 0 0.12em rgba(190, 205, 255, 0.8); transition-duration: .18s; }
-
-/* The phone projects panel sits above the hero, so dropping keys slip under its edge. */
-.portfolio-introcontentsmob { z-index: 1; }
-
-/* ----- Phones: the hero fills the whole first screen, formula centred in it ----- */
-@media (max-width: 530px) {
-  .portfolio-hero { min-height: 100vh; min-height: 100svh; justify-content: center; }
-}
-
-/* ----- Phones: a close-up of the keycap scene -----
-   The hero is exactly one screen tall. The formula keeps its five rows, centred, but is zoomed in
-   (1em = one key = 30% of the screen width), so about 3-4 keys of each row show and the outer keys
-   and the top and bottom rows are cut by the screen edges. Sliding a finger across it presses each
-   key it passes (keycap-hero script); a drag that starts sideways also moves the scene at half
-   speed, so the cropped parts can be seen (keycap-pan script). Vertical swipes still scroll the page. */
-@media (max-width: 530px) {
-  .portfolio-hero {
-    height: 100vh; height: 100svh;
-    min-height: 0;
-    touch-action: pan-y;
-  }
-  .portfolio-hero .overlay {
-    position: absolute; inset: 0;
-    padding: 0; margin: 0;
-    width: auto;
-  }
-  .portfolio-hero .formula {
-    position: absolute; left: 50%; top: 50%;
-    width: 7.2em;                          /* the widest row, "∀ dsgn ∃", is about 7 keys */
-    font-size: 30vw;
-    justify-content: center;               /* each row centred */
-    row-gap: 0.32em;
-    transform: translate(-50%, -50%);
-  }
-}
-
 /* ----- Nav hover: one gooey blob that follows you between the nav items (script: nav-goo) ----- */
 nav.nav-goo-on { position: relative; }
 .nav-goo {
@@ -2286,3 +2075,67 @@ nav.nav-goo-on { position: relative; }
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) { .nav-goo { display: none; } }
+
+
+/* =========================================================================
+   Hero quote (from index.css): one SVG per breakpoint + intro text
+   ========================================================================= */
+.portfolio-quotedesk { width: 100%; height: auto; align-items: flex-start; font-weight: 600; flex-direction: column; }
+.portfolio-quotetab  { width: 100%; height: auto; align-items: flex-start; font-weight: 600; flex-direction: column; }
+.portfolio-quotemob  { gap: 0.5vh; width: 100%; height: auto; display: none; align-items: flex-start; font-weight: 600; flex-direction: column; padding-top: 25%; }
+.portfolio-a  { width: 100%; height: auto; }
+.portfolio-a1 { width: 100%; height: auto; }
+.portfolio-textcont {
+  gap: 1.5vh; width: 60%; display: flex;
+  align-self: flex-start; align-items: flex-start; flex-direction: column;
+}
+.portfolio-text25,
+.portfolio-text26 {
+  color: var(--dl-color-gray-white);
+  width: auto; height: auto;
+  font-size: 1.5rem;
+  align-self: flex-start;
+  font-style: normal; text-align: left;
+  font-family: 'Bai Jamjuree';
+  font-weight: 300;
+  font-stretch: normal;
+}
+
+@media (max-width: 1600px) {
+  .portfolio-quotemob { display: none; }
+  .portfolio-textcont { width: 65%; }
+}
+@media (max-width: 1200px) {
+  .portfolio-quotemob { display: none; }
+  .portfolio-textcont { width: 75%; }
+}
+@media (max-width: 900px) {
+  .portfolio-quotemob { display: none; }
+  .portfolio-textcont { width: 100%; padding-bottom: 16%; }
+  .portfolio-text25, .portfolio-text26 { font-weight: 200; }
+}
+
+/* which quote image shows */
+@media (max-width: 540px) {
+  .portfolio-quotemob { display: flex; }
+  .portfolio-quotetab, .portfolio-quotedesk { display: none; }
+}
+@media (min-width: 541px) and (max-width: 1024px) {
+  .portfolio-quotetab { display: flex; }
+  .portfolio-quotemob, .portfolio-quotedesk { display: none; }
+}
+@media (min-width: 1025px) {
+  .portfolio-quotedesk { display: flex; }
+  .portfolio-quotemob, .portfolio-quotetab { display: none; }
+}
+
+@media (max-width: 530px) {
+  .portfolio-quotedesk { display: none; }
+  .portfolio-quotemob { display: flex; }
+  .portfolio-text25, .portfolio-text26 { font-size: 1.2rem; }
+}
+@media (max-width: 340px) {
+  .portfolio-quotedesk { display: none; }
+  .portfolio-quotemob { display: flex; }
+  .portfolio-a1 { width: 100%; }
+}
