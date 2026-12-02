@@ -1267,12 +1267,21 @@ $(document).ready(function () {
   var layerEls = [];
   for (var n = 1; n <= layers; n++) {
     var layer = document.createElement('div');
-    var blur = maxBlur * Math.pow(layerIndex(n) / layers, 2);
-    var filter = 'blur(' + blur.toFixed(2) + 'px)' + (sat !== 1 ? ' saturate(' + sat + ')' : '');
-    layer.style.webkitBackdropFilter = filter;
-    layer.style.backdropFilter = filter;
     el.appendChild(layer);
     layerEls.push(layer);
+  }
+  // Blur is always on. The saturation boost is left out while the hero is under the blur,
+  // so the hero gradient keeps its own colours; it comes back over the white page.
+  var satOn = null;
+  function setFilters(withSat) {
+    if (withSat === satOn) return;
+    satOn = withSat;
+    layerEls.forEach(function (layer, i) {
+      var blur = maxBlur * Math.pow(layerIndex(i + 1) / layers, 2);
+      var filter = 'blur(' + blur.toFixed(2) + 'px)' + (withSat && sat !== 1 ? ' saturate(' + sat + ')' : '');
+      layer.style.webkitBackdropFilter = filter;
+      layer.style.backdropFilter = filter;
+    });
   }
 
   var desk = document.querySelector('.portfolio-desknav');
@@ -1310,8 +1319,9 @@ $(document).ready(function () {
     var key = navBottom + '|' + reach;
     if (key !== lastKey) { build(navBottom, reach); lastKey = key; }
 
-    // Off while the hero is under it (its saturation would tint the hero gradient), on once the hero has scrolled past.
-    el.classList.toggle('is-on', !hero || hero.getBoundingClientRect().bottom <= navBottom + reach);
+    // blur is on from the start, on desktop and phones; no saturation boost while the hero is under it
+    setFilters(!hero || hero.getBoundingClientRect().bottom <= navBottom + reach);
+    el.classList.add('is-on');
   }
   var hero = document.querySelector('.portfolio-hero');
   var blurQueued = false;
